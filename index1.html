@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestDrive</title>
+</head>
+<body>
+    <h1>TestDrive</h1>
+    <div>
+        <input type="text" class="marca" placeholder="Marca">
+        <input type="text" class="modelo" placeholder="Modelo">
+        <button class="ligarButton" >Ligar</button>
+        <button class="desligarButton">Desligar</button>
+    </div>
+    <div class="resultado" ></div>
+
+    <audio class="ligar" src="audios/ligar.mp3"></audio>
+    <audio class="motorfuncionando" src="audios/motorfuncionando.mp3"></audio>
+    <audio class="desligar" src="audios/desligar.mp3"></audio>
+
+
+
+
+    <script>
+
+    
+
+        // function ligarCarro(){ };
+
+        class Carro {
+            constructor(marca,modelo){
+                this.marca = marca;
+                this.modelo = modelo;
+                this.audioLigar = document.querySelector('.ligar');
+                this.audioMotor = document.querySelector('.motorfuncionando');
+                this.audioDesligar = document.querySelector('.desligar');
+            }
+
+            ligar(){
+                // const audio = new Audio('ligar.mp3');
+                this.audioLigar.play();
+                this.audioMotor.loop = true;
+                this.audioMotor.play();
+
+                return `O ${this.marca} ${this.modelo} esta ligado.`;
+
+            }
+            desligar(){
+                this.audioMotor.pause();
+                this.audioDesligar.play();
+
+                return `O ${this.marca} ${this.modelo} esta desligado.`;
+            }
+        }
+
+        let carro;
+
+        document.querySelector('.ligarButton').addEventListener('click', () => {
+
+            const marca = document.querySelector('.marca').value;
+            const modelo = document.querySelector('.modelo').value;
+
+            carro = new Carro(marca, modelo);
+            document.querySelector('.resultado').innerHTML = carro.ligar();
+        })
+
+
+        document.querySelector('.desligarButton').addEventListener('click', ()=>{
+            if(carro){
+                carro.desligar();
+                document.querySelector('.resultado').innerHTML =  carro.desligar();
+            }
+        })
+
+
+    </script>
+</body>
+</html>
